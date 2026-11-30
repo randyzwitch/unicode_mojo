@@ -71,7 +71,7 @@ def test_boundaries_and_clipped_advancement() raises:
                 unsafe_advance_codepoints(text, boundaries[i], count), expected
             )
         assert_equal(
-            unsafe_advance_codepoints(text, boundaries[i], Int.MAX), 13
+            unsafe_advance_codepoints(text, boundaries[i], Int.max), 13
         )
     assert_equal(unsafe_advance_codepoints("", 0, 100), 0)
 
@@ -98,7 +98,7 @@ def test_slice_bounds_and_values_match_codepoint_reference() raises:
                 2,
                 len(parts),
                 len(parts) + 2,
-                Int.MAX,
+                Int.max,
             ]:
                 var last = len(parts) if length < 0 else first + min(
                     length, len(parts) - first
@@ -111,8 +111,8 @@ def test_slice_bounds_and_values_match_codepoint_reference() raises:
                     bounds[1], before.byte_length() + expected.byte_length()
                 )
                 assert_equal(slice_codepoints(input, offset, length), expected)
-    assert_equal(slice_codepoints("é中😀", Int.MIN, Int.MAX), "é中😀")
-    assert_equal(slice_codepoints("é中😀", Int.MAX, Int.MAX), "")
+    assert_equal(slice_codepoints("é中😀", Int.min, Int.max), "é中😀")
+    assert_equal(slice_codepoints("é中😀", Int.max, Int.max), "")
 
 
 def test_slices_and_reversal_respect_borrowed_window_and_prefix() raises:

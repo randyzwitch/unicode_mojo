@@ -45,7 +45,7 @@ def test_property_aliases_and_borrowed_names() raises:
     assert_equal(property_ranges(name), greek)
     var changed = property_ranges("Greek")
     changed[0] = 0
-    changed.append(UInt32.MAX)
+    changed.append(UInt32.max)
     assert_equal(property_ranges("Greek"), greek)
 
 
