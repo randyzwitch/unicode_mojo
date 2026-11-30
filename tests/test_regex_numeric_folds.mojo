@@ -33,9 +33,9 @@ def test_numeric_folding_tables_preserve_every_pair_and_orbit() raises:
 def test_numeric_folding_tables_return_independent_mutable_lists() raises:
     var original = CaseFolds()
     var changed = CaseFolds()
-    changed.keys[0] = UInt32.MAX
-    changed.next[0] = UInt32.MAX
-    changed.keys.append(UInt32.MAX)
+    changed.keys[0] = UInt32.max
+    changed.next[0] = UInt32.max
+    changed.keys.append(UInt32.max)
     var fresh = CaseFolds()
     assert_equal(fresh.keys, original.keys)
     assert_equal(fresh.next, original.next)

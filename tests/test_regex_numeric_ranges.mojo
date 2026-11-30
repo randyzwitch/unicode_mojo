@@ -42,7 +42,7 @@ def test_numeric_perl_ranges_return_independent_mutable_lists() raises:
         var original = _ranges(index)
         var changed = _ranges(index)
         changed[0] = 0
-        changed.append(UInt32.MAX)
+        changed.append(UInt32.max)
         assert_equal(_ranges(index), original)
 
 
