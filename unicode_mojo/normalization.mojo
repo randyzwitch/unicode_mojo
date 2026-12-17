@@ -9,7 +9,7 @@ from unicode_mojo._normalization_tables import (
 )
 
 comptime UNICODE_VERSION = "17.0.0"
-comptime _Row = Span[UInt8, ImmutAnyOrigin]
+comptime _Row = Span[UInt8, ImmAnyOrigin]
 
 
 @fieldwise_init

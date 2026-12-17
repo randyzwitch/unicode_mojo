@@ -42,7 +42,8 @@ def negate(ranges: List[UInt32]) -> List[UInt32]:
     return out^
 
 
-def union(a: List[UInt32], b: List[UInt32]) -> List[UInt32]:
+def combine(a: List[UInt32], b: List[UInt32]) -> List[UInt32]:
+    """Return the union of two sets; `union` is a reserved word in Mojo."""
     var both = a.copy()
     both.extend(b.copy())
     return canonical(both)
@@ -70,7 +71,7 @@ def difference(a: List[UInt32], b: List[UInt32]) -> List[UInt32]:
 
 
 def symmetric_difference(a: List[UInt32], b: List[UInt32]) -> List[UInt32]:
-    return union(difference(a, b), difference(b, a))
+    return combine(difference(a, b), difference(b, a))
 
 
 @always_inline
