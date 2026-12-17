@@ -15,7 +15,7 @@ from unicode_mojo.ranges import (
     contains_bounds,
     size,
     negate,
-    union,
+    combine,
     intersect,
     difference,
     symmetric_difference,
@@ -133,7 +133,7 @@ def test_range_algebra_matches_boolean_membership() raises:
         assert_equal(size(a), count)
         for b_mask in range(32):
             var b = _set(b_mask)
-            var both = union(a, b)
+            var both = combine(a, b)
             var common = intersect(a, b)
             var left = difference(a, b)
             var either = symmetric_difference(a, b)

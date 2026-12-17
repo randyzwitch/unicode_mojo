@@ -9,7 +9,7 @@ from std.collections.string import Codepoint
 from .alphabetic import alphabetic_ranges, is_alphabetic
 from .utf8 import unsafe_codepoint_width
 
-comptime _Row = Span[UInt8, ImmutAnyOrigin]
+comptime _Row = Span[UInt8, ImmAnyOrigin]
 
 
 @always_inline
@@ -131,7 +131,7 @@ struct AlphabeticTitleCaser(Movable):
                 var text = _Row(
                     unsafe_ptr=low.unsafe_offset(at)
                     .unsafe_mut_cast[False]()
-                    .unsafe_origin_cast[ImmutAnyOrigin](),
+                    .unsafe_origin_cast[ImmAnyOrigin](),
                     length=part,
                 )
                 if upper:

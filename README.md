@@ -156,7 +156,7 @@ Use Pixi **0.84.2**. In a consumer workspace, add:
 ```toml
 [dependencies]
 unicode_mojo = { git = "https://github.com/randyzwitch/unicode_mojo.git" }
-mojo = ">=1.3.0.dev2026111005,<2"
+mojo = ">=1.3.0,<2"
 ```
 
 Consumers using Pixi source builds also need `preview = ["pixi-build"]` and the
